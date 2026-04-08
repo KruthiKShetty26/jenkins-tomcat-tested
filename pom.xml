@@ -27,4 +27,7 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <finalName>sample-webapp</finalName>
+  </build>
 </project>
