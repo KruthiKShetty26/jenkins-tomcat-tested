@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+    stages {
+        stage('Build & Test') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t sample-webapp .'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'docker stop sample-webapp-container || true'
+                sh 'docker rm sample-webapp-container || true'
+                sh 'docker run -d -p 8087:8080 --name sample-webapp-container sample-webapp'
+            }
+        }
+    }
+}
